@@ -1,0 +1,12 @@
+.env
+venv/
+indic_env/
+__pycache__/
+*.pyc
+uploads/
+.cache/
+models/
+*.pt
+*.onnx
+*.safetensors
+*.pem
