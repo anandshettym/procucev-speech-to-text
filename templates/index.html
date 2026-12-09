@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceFlow AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <h2>🎙 VoiceFlow AI</h2>
+        <span class="tag">Hybrid AI Powered</span>
+    </header>
+
+    <main class="container">
+
+        <div class="heading">
+            <span class="tag">AI SPEECH RECOGNITION</span>
+            <h1>Turn your voice into text.</h1>
+            <p>Multilingual speech recognition and transcription workspace.</p>
+        </div>
+
+        <section class="panel recording-panel">
+
+            <div class="waveform">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <p id="status">Ready to record</p>
+
+            <div class="language-selection">
+                <label for="languageSelect">Select Language</label>
+
+                <select id="languageSelect">
+                    <option value="auto">Auto Detect / Mixed Languages</option>
+                    <option value="kn">Kannada</option>
+                    <option value="en">English</option>
+                    <option value="hi">Hindi</option>
+                    <option value="te">Telugu</option>
+                    <option value="ta">Tamil</option>
+                    <option value="ml">Malayalam</option>
+                </select>
+            </div>
+
+            <div class="controls">
+                <button id="startBtn" onclick="startRecording()">
+                    🎙 Start Recording
+                </button>
+
+                <button id="stopBtn" onclick="stopRecording()" disabled>
+                    ■ Stop Recording
+                </button>
+            </div>
+
+        </section>
+
+        <div class="info-grid">
+            <div class="panel">
+                <p>Detected / Selected Language</p>
+                <h3 id="language">-</h3>
+            </div>
+
+            <div class="panel">
+                <p>AI Model</p>
+                <h3 id="modelName">Faster-Whisper / IndicConformer</h3>
+            </div>
+
+            <div class="panel">
+                <p>Language Mode</p>
+                <h3 id="languageMode">Auto Detect</h3>
+            </div>
+        </div>
+
+        <section class="panel">
+            <h2>Live Transcription</h2>
+
+            <textarea id="transcription"
+                placeholder="Your speech will appear here..."></textarea>
+
+            <div class="actions">
+                <button onclick="copyText()">Copy</button>
+                <button onclick="downloadText()">Download</button>
+                <button onclick="saveTranscription()">Save Transcription</button>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Transcription History</h2>
+
+            <input type="text" id="search"
+                placeholder="Search transcriptions..."
+                oninput="searchHistory()">
+
+            <div id="history"></div>
+        </section>
+
+        <footer>
+            VoiceFlow AI · Powered by Faster-Whisper, IndicConformer, Flask and MySQL
+        </footer>
+
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
