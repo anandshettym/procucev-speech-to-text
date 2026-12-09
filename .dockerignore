@@ -1,0 +1,10 @@
+.git
+.env
+venv
+indic_env
+__pycache__
+uploads
+models
+cache
+*.pyc
+test_*.py
